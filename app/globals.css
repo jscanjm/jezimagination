@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-cream font-sans text-ink antialiased; font-size: clamp(15px, 0.9rem + 0.15vw, 17px); }
+  h1, h2, h3, h4 { @apply font-serif text-espresso; font-weight: 500; }
+  ::selection { background: #E8DCCB; color: #3D2B20; }
+  :focus-visible { outline: 2px solid #75543D; outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-16; }
+  .section-y { @apply py-16 md:py-20 lg:py-24; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-mocha; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-espresso text-cream hover:bg-mocha; }
+  .btn-outline { @apply btn border border-espresso/70 text-espresso hover:bg-espresso hover:text-cream; }
+  .btn-ghost { @apply btn text-espresso hover:bg-beige/60; }
+  .card { @apply rounded-card border border-line/70 bg-white/60 shadow-soft; }
+  .chip { @apply inline-flex items-center rounded-full bg-beige/80 px-2.5 py-0.5 text-[11px] font-medium text-mocha; }
+  .link-arrow { @apply inline-flex items-center gap-1.5 text-sm font-medium text-espresso underline decoration-caramel decoration-1 underline-offset-[6px] transition-colors hover:text-mocha; }
+  .field { @apply block w-full min-h-[44px] rounded-xl border border-line bg-white/80 px-4 py-2.5 text-sm text-espresso placeholder:text-muted/70 transition focus:border-mocha focus:outline-none focus:ring-2 focus:ring-mocha/20; }
+  .field-error { @apply border-red-700/60 focus:border-red-700 focus:ring-red-700/15; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-mocha; }
+}
+
+/* Article typography */
+.prose-jezka { @apply prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-medium prose-headings:text-espresso prose-p:text-ink prose-a:text-mocha prose-a:decoration-caramel prose-strong:text-espresso prose-blockquote:border-caramel prose-blockquote:font-serif prose-blockquote:text-mocha prose-li:marker:text-caramel; }
